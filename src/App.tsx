@@ -1,3 +1,4 @@
+import { ContactsPage } from '@/pages/ContactsPage';
 import { keepPreviousData, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
@@ -9,7 +10,6 @@ import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
 import { CashflowPage } from './pages/cashflow/Page';
 import { CategoriesPage } from './pages/categories/Page';
-import { ContactsPage } from './pages/contacts/Page';
 import { HomePage } from './pages/home/Page';
 import { ProductsPage } from './pages/products/Page';
 import { ReceivablesPage } from './pages/receivables/Page';

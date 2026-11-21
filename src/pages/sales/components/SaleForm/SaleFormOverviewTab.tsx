@@ -1,3 +1,6 @@
+import { ContactFormModal } from '@/features/contacts/components/ContactFormModal';
+import type { ContactRow } from '@/features/contacts/types/contact.types';
+import type { SaleForm } from '@/types/sale';
 import { PlusIcon, UserIcon } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
@@ -7,9 +10,6 @@ import { Label } from '../../../../components/Label';
 import { useDialog } from '../../../../contexts/dialog/dialog-context';
 import { useCustomersOptions } from '../../../../hooks/useCustomers';
 import { getTodayDate } from '../../../../lib/date';
-import { ContactRow } from '../../../../types/contact';
-import { SaleForm } from '../../../../types/sale';
-import { ContactFormModal } from '../../../contacts/components/ContactFormModal';
 import { SaleItemsTable } from './SaleItemsTable';
 
 interface Props {
