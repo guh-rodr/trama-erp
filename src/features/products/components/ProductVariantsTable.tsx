@@ -1,19 +1,19 @@
+import { Autocomplete } from '@/components/Autocomplete/Autocomplete';
+import { CurrencyInput } from '@/components/CurrencyInput';
+import { Input } from '@/components/Input';
+import type { ProductForm, ProductVariant } from '@/features/products/types/product.types';
+import { COLORS } from '@/utils/colors';
+import { SIZES } from '@/utils/sizes';
 import { ArrowUUpLeftIcon, PlusIcon, TrashIcon } from '@phosphor-icons/react';
 import {
-  Control,
   Controller,
   useFieldArray,
-  UseFormGetFieldState,
-  UseFormGetValues,
-  UseFormSetValue,
+  type Control,
+  type UseFormGetFieldState,
+  type UseFormGetValues,
+  type UseFormSetValue,
 } from 'react-hook-form';
 import toast from 'react-hot-toast';
-import { Autocomplete } from '../../../components/Autocomplete/Autocomplete';
-import { CurrencyInput } from '../../../components/CurrencyInput';
-import { Input } from '../../../components/Input';
-import { ProductForm, ProductVariant } from '../../../types/product';
-import { COLORS } from '../../../utils/colors';
-import { SIZES } from '../../../utils/sizes';
 
 interface Props {
   control: Control<ProductForm>;

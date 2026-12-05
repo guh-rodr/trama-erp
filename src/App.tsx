@@ -11,7 +11,7 @@ import { RegisterPage } from './pages/auth/RegisterPage';
 import { CashflowPage } from './pages/cashflow/Page';
 import { CategoriesPage } from './pages/categories/Page';
 import { HomePage } from './pages/home/Page';
-import { ProductsPage } from './pages/products/Page';
+import { ProductsPage } from './pages/ProductsPage';
 import { ReceivablesPage } from './pages/receivables/Page';
 import { SalesPage } from './pages/sales/Page';
 import { StatsPage } from './pages/stats/Page';

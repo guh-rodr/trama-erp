@@ -1,5 +1,5 @@
+import { Card } from '@/components/Card';
 import { ArrowsClockwiseIcon } from '@phosphor-icons/react';
-import { Card } from '../../../components/Card';
 
 interface Props {
   title: string;

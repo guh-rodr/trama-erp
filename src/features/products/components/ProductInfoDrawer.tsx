@@ -1,5 +1,5 @@
+import { ProductInfoMovements } from '@/features/products/components/ProductInfoMovements';
 import { useState } from 'react';
-import { ProductInfoMovements } from './ProductInfoMovements';
 
 interface Props {
   id: string;

@@ -1,23 +1,24 @@
+import { Autocomplete } from '@/components/Autocomplete/Autocomplete';
+import { Button } from '@/components/Button';
+import { CurrencyInput } from '@/components/CurrencyInput';
+import { Input } from '@/components/Input';
+import { Label } from '@/components/Label';
+import { LoadingNotification } from '@/components/LoadingNotification';
+import { useDialog } from '@/contexts/dialog/dialog-context';
+import { CategoryForm } from '@/features/products/components/CategoryForm';
+import { ProductTypeCard } from '@/features/products/components/ProductTypeCard';
+import { ProductTypeConversion } from '@/features/products/components/ProductTypeConversion';
+import { ProductVariantsTable } from '@/features/products/components/ProductVariantsTable';
+import { useCreateProduct } from '@/features/products/hooks/useCreateProduct';
+import { useProduct } from '@/features/products/hooks/useProduct';
+import { useUpdateProduct } from '@/features/products/hooks/useUpdateProduct';
+import type { ProductForm, ProductItem, ProductVariantForm } from '@/features/products/types/product.types';
+import { convertToDecimal } from '@/functions/currency';
+import { useCategoriesAutocomplete } from '@/hooks/useCategories';
 import { ArrowsCounterClockwiseIcon, PlusIcon, TagIcon } from '@phosphor-icons/react';
 import { useCallback, useMemo, useState } from 'react';
-import { Controller, SubmitHandler, useForm } from 'react-hook-form';
+import { Controller, useForm, type SubmitHandler } from 'react-hook-form';
 import toast from 'react-hot-toast';
-import { Autocomplete } from '../../../components/Autocomplete/Autocomplete';
-import { Button } from '../../../components/Button';
-import { CurrencyInput } from '../../../components/CurrencyInput';
-import { Input } from '../../../components/Input';
-import { Label } from '../../../components/Label';
-import { LoadingNotification } from '../../../components/LoadingNotification';
-import { useDialog } from '../../../contexts/dialog/dialog-context';
-import { convertToDecimal } from '../../../functions/currency';
-import { useCategoriesAutocomplete } from '../../../hooks/useCategories';
-import { useCreateProduct, useProduct, useUpdateProduct } from '../../../hooks/useProducts';
-import { CategoryItem } from '../../../types/category';
-import { ProductForm, ProductItem, ProductVariantForm } from '../../../types/product';
-import { CategoryForm } from './CategoryForm';
-import { ProductTypeCard } from './ProductTypeCard';
-import { ProductTypeConversion } from './ProductTypeConversion';
-import { ProductVariantsTable } from './ProductVariantsTable';
 
 interface Props {
   defaultCategory?: Pick<CategoryItem, 'id' | 'name'>;
@@ -127,7 +128,7 @@ export function ProductFormDrawer({ defaultCategory, defaultProductId = '', onCr
         type === 'variable' ? data.variants?.map(({ status: _status, ...v }) => ({ ...v })) : [];
 
       createProduct(
-        { ...data, variants: variantsWithoutStatus, isCategoryCreation: !!categorySearch },
+        { ...data, variants: variantsWithoutStatus },
         {
           onSuccess: (resData) => {
             onSuccess();

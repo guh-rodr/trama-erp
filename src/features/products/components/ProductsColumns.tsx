@@ -1,9 +1,8 @@
+import { Checkbox } from '@/components/Checkbox';
+import type { ProductRow } from '@/features/products/types/product.types';
+import { formatToReal } from '@/functions/currency';
 import { InfoIcon, PackageIcon, PencilIcon, TrashSimpleIcon } from '@phosphor-icons/react';
-import { ColumnDef } from '@tanstack/react-table';
-import { Checkbox } from '../../../components/Checkbox';
-import { formatToReal } from '../../../functions/currency';
-import { CategoryItem } from '../../../types/category';
-import { ProductRow } from '../../../types/product';
+import type { ColumnDef } from '@tanstack/react-table';
 
 export const getProductsColumns = (actions: {
   onCreateStockMovement: (rowId: string, rowName: string, currentStock: number) => void;

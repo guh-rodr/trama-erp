@@ -1,14 +1,14 @@
+import { Autocomplete } from '@/components/Autocomplete/Autocomplete';
+import { ErrorNotification } from '@/components/ErrorNotification';
+import { LoadingNotification } from '@/components/LoadingNotification';
+import { useProductVariants } from '@/features/products/hooks/useProductVariants';
+import type { ProductVariant } from '@/features/products/types/product.types';
+import { formatToReal } from '@/functions/currency';
+import { useProductStockMovements } from '@/hooks/useStockMovement';
+import type { StockMovementFetchParams } from '@/types/stock-movement';
+import { COLORS } from '@/utils/colors';
 import { format, parseISO } from 'date-fns';
 import { useMemo, useState } from 'react';
-import { Autocomplete } from '../../../components/Autocomplete/Autocomplete';
-import { ErrorNotification } from '../../../components/ErrorNotification';
-import { LoadingNotification } from '../../../components/LoadingNotification';
-import { formatToReal } from '../../../functions/currency';
-import { useProductVariants } from '../../../hooks/useProducts';
-import { useProductStockMovements } from '../../../hooks/useStockMovement';
-import { ProductVariant } from '../../../types/product';
-import { StockMovementFetchParams } from '../../../types/stock-movement';
-import { COLORS } from '../../../utils/colors';
 
 interface Props {
   id: string;

@@ -1,12 +1,13 @@
+import { useProductsSearch } from '@/features/products/hooks/useProductsSearch';
+import { useProductVariants } from '@/features/products/hooks/useProductVariants';
+import type { ProductVariant } from '@/features/products/types/product.types';
+import type { SaleForm } from '@/types/sale';
 import { TrashIcon } from '@phosphor-icons/react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Controller, UseFieldArrayRemove, useFormContext, useWatch } from 'react-hook-form';
+import { Controller, useFormContext, useWatch, type UseFieldArrayRemove } from 'react-hook-form';
 import { Autocomplete } from '../../../../components/Autocomplete/Autocomplete';
 import { CurrencyInput } from '../../../../components/CurrencyInput';
 import { convertToDecimal } from '../../../../functions/currency';
-import { useProductsOptions, useProductVariants } from '../../../../hooks/useProducts';
-import { ProductVariant } from '../../../../types/product';
-import { SaleForm } from '../../../../types/sale';
 import { COLORS } from '../../../../utils/colors';
 
 interface Props {
@@ -28,7 +29,7 @@ export function SaleItemRow({ index, canRemove, remove }: Props) {
   const [productId, variantId] = useWatch({ control, name: [`items.${index}.productId`, `items.${index}.variantId`] });
   const [categorySearch, setCategorySearch] = useState('');
 
-  const { data, status, fetchData } = useProductsOptions({
+  const { data, status, fetchData } = useProductsSearch({
     fetchOnMount: false,
     search: categorySearch,
   });

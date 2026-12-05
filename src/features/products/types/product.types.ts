@@ -1,4 +1,4 @@
-import { CategoryRow } from './category';
+import type { CategoryRow } from '@/types/category';
 
 export interface ProductVariant {
   id: string;

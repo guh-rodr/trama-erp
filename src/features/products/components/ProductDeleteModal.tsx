@@ -1,6 +1,7 @@
-import { Button } from '../../../components/Button';
-import { useDialog } from '../../../contexts/dialog/dialog-context';
-import { useBulkDeleteProducts, useDeleteProduct } from '../../../hooks/useProducts';
+import { Button } from '@/components/Button';
+import { useDialog } from '@/contexts/dialog/dialog-context';
+import { useBulkDeleteProducts } from '@/features/products/hooks/useBulkDeleteProducts';
+import { useDeleteProduct } from '@/features/products/hooks/useDeleteProduct';
 
 interface Props {
   onDelete?: () => void;

@@ -1,5 +1,5 @@
-import { Button } from '../../../components/Button';
-import { useDialog } from '../../../contexts/dialog/dialog-context';
+import { Button } from '@/components/Button';
+import { useDialog } from '@/contexts/dialog/dialog-context';
 
 interface Props {
   onConfirm: () => void;
