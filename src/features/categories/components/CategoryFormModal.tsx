@@ -1,12 +1,13 @@
+import { Button } from '@/components/Button';
+import { Input } from '@/components/Input';
+import { Label } from '@/components/Label';
+import { useDialog } from '@/contexts/dialog/dialog-context';
+import { useCreateCategory } from '@/features/categories/hooks/useCreateCategory';
+import { useUpdateCategory } from '@/features/categories/hooks/useUpdateCategory';
+import type { CategoryForm } from '@/features/categories/types/category.types';
 import { useCallback } from 'react';
-import { SubmitHandler, useForm } from 'react-hook-form';
+import { useForm, type SubmitHandler } from 'react-hook-form';
 import toast from 'react-hot-toast';
-import { Button } from '../../../components/Button';
-import { Input } from '../../../components/Input';
-import { Label } from '../../../components/Label';
-import { useDialog } from '../../../contexts/dialog/dialog-context';
-import { useCreateCategory, useUpdateCategory } from '../../../hooks/useCategories';
-import { CategoryForm } from '../../../types/category';
 
 interface Props {
   onCreate?: (categoryId: string) => void;

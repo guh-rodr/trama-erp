@@ -1,8 +1,8 @@
-import { RowSelectionState } from '@tanstack/react-table';
-import { Dispatch, SetStateAction, useMemo } from 'react';
-import { DataTable } from '../../../components/DataTable';
-import { CategoryResponse } from '../../../types/category';
-import { getCategoriesColumns } from './CategoriesColumns';
+import { DataTable } from '@/components/DataTable';
+import { getCategoriesColumns } from '@/features/categories/components/CategoriesColumns';
+import type { CategoryResponse } from '@/features/categories/types/category.types';
+import type { RowSelectionState } from '@tanstack/react-table';
+import { useMemo, type Dispatch, type SetStateAction } from 'react';
 
 type RowActions = Parameters<typeof getCategoriesColumns>[0];
 

@@ -1,3 +1,5 @@
+import { useCategoriesSearch } from '@/features/categories/hooks/useCategoriesSearch';
+import type { CategoryRow } from '@/features/categories/types/category.types';
 import { ProductDeleteModal } from '@/features/products/components/ProductDeleteModal';
 import { ProductFormDrawer } from '@/features/products/components/ProductFormDrawer';
 import { ProductInfoDrawer } from '@/features/products/components/ProductInfoDrawer';
@@ -13,7 +15,6 @@ import { Filter } from '../components/Filter/Filter';
 import { PageActions } from '../components/PageActions/PageActions';
 import { SearchBar } from '../components/SearchBar';
 import { useDialog } from '../contexts/dialog/dialog-context';
-import { useCategoriesAutocomplete } from '../hooks/useCategories';
 import { useFilter } from '../hooks/useFilter';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { useRowSelection } from '../hooks/useRowSelection';
@@ -22,7 +23,7 @@ export function ProductsPage() {
   usePageTitle('Produtos');
 
   const { data: products, isFetching, isError, refetch } = useProducts();
-  const { data: categories } = useCategoriesAutocomplete({ fetchOnMount: true, canFetchModels: false });
+  const { data: categories } = useCategoriesSearch({ fetchOnMount: true, canFetchModels: false });
   const options = useMemo(() => categories?.map(({ id, name }) => ({ label: name, value: id })) ?? [], [categories]);
 
   const filterFields: FilterFieldProps[] = useMemo(() => {
@@ -75,7 +76,7 @@ export function ProductsPage() {
     });
   };
 
-  const onEdit = (rowId: string, category: Pick<CategoryItem, 'id' | 'name'>) => {
+  const onEdit = (rowId: string, category: Pick<CategoryRow, 'id' | 'name'>) => {
     openDialog({
       title: 'Editar informações do produto',
       type: 'drawer',

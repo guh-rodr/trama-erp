@@ -1,10 +1,10 @@
+import { useCategoriesSearch } from '@/features/categories/hooks/useCategoriesSearch';
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 import { DashboardLayout } from '../../components/DashboardLayout';
 import { Filter } from '../../components/Filter/Filter';
 import { PageActions } from '../../components/PageActions/PageActions';
 import { SearchBar } from '../../components/SearchBar';
-import { useCategoriesAutocomplete } from '../../hooks/useCategories';
 import { useFilter } from '../../hooks/useFilter';
 import { usePageTitle } from '../../hooks/usePageTitle';
 import { useRowSelection } from '../../hooks/useRowSelection';
@@ -16,7 +16,7 @@ export function StockMovementsPage() {
   usePageTitle('Movimentações de Estoque');
 
   const { data: stockMovements, isFetching, isError, refetch } = useStockMovements();
-  const { data: categories, isFetching: isFetchingCategories } = useCategoriesAutocomplete({
+  const { data: categories, isFetching: isFetchingCategories } = useCategoriesSearch({
     fetchOnMount: true,
     canFetchModels: true,
   });

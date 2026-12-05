@@ -5,7 +5,9 @@ import { Input } from '@/components/Input';
 import { Label } from '@/components/Label';
 import { LoadingNotification } from '@/components/LoadingNotification';
 import { useDialog } from '@/contexts/dialog/dialog-context';
-import { CategoryForm } from '@/features/products/components/CategoryForm';
+import { CategoryFormModal } from '@/features/categories/components/CategoryFormModal';
+import { useCategoriesSearch } from '@/features/categories/hooks/useCategoriesSearch';
+import type { CategoryRow } from '@/features/categories/types/category.types';
 import { ProductTypeCard } from '@/features/products/components/ProductTypeCard';
 import { ProductTypeConversion } from '@/features/products/components/ProductTypeConversion';
 import { ProductVariantsTable } from '@/features/products/components/ProductVariantsTable';
@@ -14,14 +16,13 @@ import { useProduct } from '@/features/products/hooks/useProduct';
 import { useUpdateProduct } from '@/features/products/hooks/useUpdateProduct';
 import type { ProductForm, ProductItem, ProductVariantForm } from '@/features/products/types/product.types';
 import { convertToDecimal } from '@/functions/currency';
-import { useCategoriesAutocomplete } from '@/hooks/useCategories';
 import { ArrowsCounterClockwiseIcon, PlusIcon, TagIcon } from '@phosphor-icons/react';
 import { useCallback, useMemo, useState } from 'react';
 import { Controller, useForm, type SubmitHandler } from 'react-hook-form';
 import toast from 'react-hot-toast';
 
 interface Props {
-  defaultCategory?: Pick<CategoryItem, 'id' | 'name'>;
+  defaultCategory?: Pick<CategoryRow, 'id' | 'name'>;
   defaultProductId?: string;
   onCreate?: (newProduct: ProductItem) => void;
 }
@@ -88,7 +89,7 @@ export function ProductFormDrawer({ defaultCategory, defaultProductId = '', onCr
 
   const type = watch('type');
 
-  const { data: categories, status } = useCategoriesAutocomplete({
+  const { data: categories, status } = useCategoriesSearch({
     fetchOnMount: true,
     search: categorySearch,
     canFetchModels: false,
@@ -100,7 +101,7 @@ export function ProductFormDrawer({ defaultCategory, defaultProductId = '', onCr
     openDialog({
       title: 'Adicionar nova categoria',
       type: 'modal',
-      content: <CategoryForm onCreate={({ id }) => updateCategory(id)} />,
+      content: <CategoryFormModal onCreate={(id) => updateCategory(id)} />,
     });
   };
 

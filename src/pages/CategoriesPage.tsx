@@ -1,19 +1,20 @@
+import { Button } from '@/components/Button';
+import { ConfirmationModal } from '@/components/ConfirmationModal';
+import { DashboardLayout } from '@/components/DashboardLayout';
+import { Filter } from '@/components/Filter/Filter';
+import { PageActions } from '@/components/PageActions/PageActions';
+import { SearchBar } from '@/components/SearchBar';
+import { useDialog } from '@/contexts/dialog/dialog-context';
+import { CategoriesTable } from '@/features/categories/components/CategoriesTable';
+import { CategoryFormModal } from '@/features/categories/components/CategoryFormModal';
+import { useCategories } from '@/features/categories/hooks/useCategories';
+import { useDeleteCategory } from '@/features/categories/hooks/useDeleteCategory';
+import type { CategoryForm, CategoryRow } from '@/features/categories/types/category.types';
+import { useFilter } from '@/hooks/useFilter';
+import { usePageTitle } from '@/hooks/usePageTitle';
+import { useRowSelection } from '@/hooks/useRowSelection';
+import type { FilterFieldProps, FilterForm } from '@/types/filters';
 import { PlusIcon } from '@phosphor-icons/react';
-import { Button } from '../../components/Button';
-import { ConfirmationModal } from '../../components/ConfirmationModal';
-import { DashboardLayout } from '../../components/DashboardLayout';
-import { Filter } from '../../components/Filter/Filter';
-import { PageActions } from '../../components/PageActions/PageActions';
-import { SearchBar } from '../../components/SearchBar';
-import { useDialog } from '../../contexts/dialog/dialog-context';
-import { useCategories, useDeleteCategory } from '../../hooks/useCategories';
-import { FilterForm, useFilter } from '../../hooks/useFilter';
-import { usePageTitle } from '../../hooks/usePageTitle';
-import { useRowSelection } from '../../hooks/useRowSelection';
-import { CategoryForm, CategoryRow } from '../../types/category';
-import { FilterFieldProps } from '../../types/filters';
-import { CategoriesTable } from './components/CategoriesTable';
-import { CategoryFormModal } from './components/CategoryFormModal';
 
 const filterFields: FilterFieldProps[] = [
   {

@@ -1,7 +1,7 @@
+import { Checkbox } from '@/components/Checkbox';
+import type { CategoryForm, CategoryRow } from '@/features/categories/types/category.types';
 import { PencilIcon, TrashSimpleIcon } from '@phosphor-icons/react';
-import { ColumnDef } from '@tanstack/react-table';
-import { Checkbox } from '../../../components/Checkbox';
-import { CategoryForm, CategoryRow } from '../../../types/category';
+import type { ColumnDef } from '@tanstack/react-table';
 
 export const getCategoriesColumns = (actions: {
   onEdit: (data: CategoryForm) => void;
