@@ -1,19 +1,19 @@
-import { Button } from '../../../components/Button';
-import { useDialog } from '../../../contexts/dialog/dialog-context';
-import { useBulkDeleteTransactions, useDeleteTransaction } from '../../../hooks/useTransactions';
-import { TransactionRow } from '../../../types/transaction';
+import { Button } from '@/components/Button';
+import { useDialog } from '@/contexts/dialog/dialog-context';
+import { useBulkDeleteCashFlowTransactions } from '@/features/cash-flow/hooks/useBulkDeleteCashFlowTransactions';
+import { useDeleteCashFlowTransaction } from '@/features/cash-flow/hooks/useDeleteCashFlowTransaction';
 
 interface Props {
   isSale?: boolean;
-  ids: TransactionRow['id'][];
+  ids: string[];
   onDelete?: () => void;
 }
 
 export function TransactionDeleteModal({ ids, onDelete, isSale = false }: Props) {
   const { closeDialog } = useDialog();
 
-  const { mutate: deleteTransactionMutate, isPending: isPendingDelete } = useDeleteTransaction();
-  const { mutate: bulkDeleteTransactionsMutate, isPending: isPendingDeleteMany } = useBulkDeleteTransactions();
+  const { mutate: deleteTransactionMutate, isPending: isPendingDelete } = useDeleteCashFlowTransaction();
+  const { mutate: bulkDeleteTransactionsMutate, isPending: isPendingDeleteMany } = useBulkDeleteCashFlowTransactions();
 
   const isManyDelete = Array.isArray(ids) && ids.length > 1;
 

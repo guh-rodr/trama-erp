@@ -10,7 +10,7 @@ import { AuthProvider } from './contexts/session/AuthProvider';
 import { ProtectedRoute } from './pages/auth/components/ProtectedRoute';
 import { LoginPage } from './pages/auth/LoginPage';
 import { RegisterPage } from './pages/auth/RegisterPage';
-import { CashflowPage } from './pages/cashflow/Page';
+import { CashflowPage } from './pages/CashFlowPage';
 import { HomePage } from './pages/home/Page';
 import { ProductsPage } from './pages/ProductsPage';
 import { ReceivablesPage } from './pages/ReceivablesPage';

@@ -1,23 +1,23 @@
+import { Button } from '@/components/Button';
+import { DashboardLayout } from '@/components/DashboardLayout';
+import { Filter } from '@/components/Filter/Filter';
+import { PageActions } from '@/components/PageActions/PageActions';
+import { SearchBar } from '@/components/SearchBar';
+import { useDialog } from '@/contexts/dialog/dialog-context';
+import { CashflowTable } from '@/features/cash-flow/components/CashflowTable';
+import { TransactionDeleteModal } from '@/features/cash-flow/components/TransactionDeleteModal';
+import { TransactionForm } from '@/features/cash-flow/components/TransactionForm';
+import { useCashFlowTransactions } from '@/features/cash-flow/hooks/useCashFlowTransactions';
+import type { CashFlowTransactionRow } from '@/features/cash-flow/types/cash-flow.types';
+import { SaleInfoDrawer } from '@/features/sales/components/SaleInfoDrawer';
+import { convertToDecimal } from '@/functions/currency';
+import { useFilter } from '@/hooks/useFilter';
+import { usePageTitle } from '@/hooks/usePageTitle';
+import { useRowSelection } from '@/hooks/useRowSelection';
+import type { FilterFieldProps, FilterForm } from '@/types/filters';
+import { TRANSACTION_CATEGORIES } from '@/utils/transactionCategories';
 import { PlusIcon } from '@phosphor-icons/react';
 import { format, parseISO } from 'date-fns';
-import { Button } from '../../components/Button';
-import { DashboardLayout } from '../../components/DashboardLayout';
-import { Filter } from '../../components/Filter/Filter';
-import { PageActions } from '../../components/PageActions/PageActions';
-import { SearchBar } from '../../components/SearchBar';
-import { useDialog } from '../../contexts/dialog/dialog-context';
-import { SaleInfoDrawer } from '../../features/sales/components/SaleInfoDrawer';
-import { convertToDecimal } from '../../functions/currency';
-import { useFilter } from '../../hooks/useFilter';
-import { usePageTitle } from '../../hooks/usePageTitle';
-import { useRowSelection } from '../../hooks/useRowSelection';
-import { useTransactions } from '../../hooks/useTransactions';
-import { FilterFieldProps, FilterForm } from '../../types/filters';
-import { TransactionRow } from '../../types/transaction';
-import { TRANSACTION_CATEGORIES } from '../../utils/transactionCategories';
-import { CashflowTable } from './components/CashflowTable';
-import { TransactionDeleteModal } from './components/TransactionDeleteModal';
-import { TransactionForm } from './components/TransactionForm';
 
 const INFLOW_CATEGORIES = TRANSACTION_CATEGORIES['inflow'].map((cat) => ({
   ...cat,
@@ -60,7 +60,7 @@ const filterFields: FilterFieldProps[] = [
 export function CashflowPage() {
   usePageTitle('Fluxo de Caixa');
 
-  const { data: transactions, isFetching, isError, refetch } = useTransactions();
+  const { data: transactions, isFetching, isError, refetch } = useCashFlowTransactions();
 
   const { selectedRows, selectedRowsId, clearSelectedRows, setSelectedRows } = useRowSelection();
   const { openDialog } = useDialog();
@@ -88,8 +88,8 @@ export function CashflowPage() {
     });
   };
 
-  const onEdit = (data: TransactionRow) => {
-    const defaultValues: TransactionRow = {
+  const onEdit = (data: CashFlowTransactionRow) => {
+    const defaultValues: CashFlowTransactionRow = {
       ...data,
       value: convertToDecimal(data.value),
       date: format(parseISO(data.date), 'yyyy-MM-dd'),

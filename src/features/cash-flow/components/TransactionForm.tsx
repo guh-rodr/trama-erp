@@ -1,20 +1,21 @@
+import { Autocomplete } from '@/components/Autocomplete/Autocomplete';
+import { Button } from '@/components/Button';
+import { CurrencyInput } from '@/components/CurrencyInput';
+import { Input } from '@/components/Input';
+import { Label } from '@/components/Label';
+import { useDialog } from '@/contexts/dialog/dialog-context';
+import { useCreateCashFlowTransaction } from '@/features/cash-flow/hooks/useCreateCashFlowTransaction';
+import { useUpdateCashFlowTransaction } from '@/features/cash-flow/hooks/useUpdateCashFlowTransaction';
+import type { CashFlowTransactionForm, CashFlowTransactionRow } from '@/features/cash-flow/types/cash-flow.types';
+import { getTodayDate } from '@/lib/date';
+import { TRANSACTION_CATEGORIES } from '@/utils/transactionCategories';
 import { HandArrowDownIcon, HandArrowUpIcon } from '@phosphor-icons/react';
 import { useCallback } from 'react';
-import { Controller, SubmitHandler, useForm } from 'react-hook-form';
+import { Controller, useForm, type SubmitHandler } from 'react-hook-form';
 import toast from 'react-hot-toast';
-import { Autocomplete } from '../../../components/Autocomplete/Autocomplete';
-import { Button } from '../../../components/Button';
-import { CurrencyInput } from '../../../components/CurrencyInput';
-import { Input } from '../../../components/Input';
-import { Label } from '../../../components/Label';
-import { useDialog } from '../../../contexts/dialog/dialog-context';
-import { useCreateTransaction, useUpdateTransaction } from '../../../hooks/useTransactions';
-import { getTodayDate } from '../../../lib/date';
-import { TransactionFormProps, TransactionRow } from '../../../types/transaction';
-import { TRANSACTION_CATEGORIES } from '../../../utils/transactionCategories';
 
 interface Props {
-  defaultValues?: TransactionRow;
+  defaultValues?: CashFlowTransactionRow;
   onCreate?: () => void;
 }
 
@@ -23,7 +24,7 @@ const currentDate = getTodayDate();
 export function TransactionForm({ defaultValues, onCreate }: Props) {
   const { closeDialog } = useDialog();
 
-  const { handleSubmit, register, setValue, watch, control, formState } = useForm<TransactionFormProps>({
+  const { handleSubmit, register, setValue, watch, control, formState } = useForm<CashFlowTransactionForm>({
     defaultValues: defaultValues
       ? { ...defaultValues, category: defaultValues.category.toUpperCase() }
       : { flow: 'inflow', date: currentDate },
@@ -31,14 +32,14 @@ export function TransactionForm({ defaultValues, onCreate }: Props) {
 
   const flow = watch('flow');
 
-  const { mutate: createMutate, isPending: isPendingCreate } = useCreateTransaction();
-  const { mutate: updateMutate, isPending: isPendingEdit } = useUpdateTransaction();
+  const { mutate: createMutate, isPending: isPendingCreate } = useCreateCashFlowTransaction();
+  const { mutate: updateMutate, isPending: isPendingEdit } = useUpdateCashFlowTransaction();
 
   const onError = useCallback(() => {
     toast.error('Existem campos vazios ou inválidos.', { id: 'form-error' });
   }, []);
 
-  const onSubmit: SubmitHandler<TransactionFormProps> = (data) => {
+  const onSubmit: SubmitHandler<CashFlowTransactionForm> = (data) => {
     if (!defaultValues) {
       createMutate(data, {
         onSuccess: () => {
@@ -58,7 +59,7 @@ export function TransactionForm({ defaultValues, onCreate }: Props) {
     }
   };
 
-  const handleToggleFlow = (flow: TransactionFormProps['flow']) => {
+  const handleToggleFlow = (flow: CashFlowTransactionForm['flow']) => {
     setValue('flow', flow, { shouldDirty: true });
     setValue('category', '');
   };

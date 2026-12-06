@@ -1,17 +1,17 @@
+import { Checkbox } from '@/components/Checkbox';
+import { TransactionFlowBadge } from '@/features/cash-flow/components/TransactionTypeBadge';
+import type { CashFlowTransactionRow } from '@/features/cash-flow/types/cash-flow.types';
+import { formatToReal } from '@/functions/currency';
+import { formatDate } from '@/functions/formatDate';
+import { TRANSACTION_CATEGORIES } from '@/utils/transactionCategories';
 import { PencilIcon, TrashSimpleIcon } from '@phosphor-icons/react';
-import { ColumnDef } from '@tanstack/react-table';
-import { Checkbox } from '../../../components/Checkbox';
-import { formatToReal } from '../../../functions/currency';
-import { formatDate } from '../../../functions/formatDate';
-import { TransactionRow } from '../../../types/transaction';
-import { TRANSACTION_CATEGORIES } from '../../../utils/transactionCategories';
-import { TransactionFlowBadge } from './TransactionTypeBadge';
+import type { ColumnDef } from '@tanstack/react-table';
 
 export const getCashflowColumns = (actions: {
-  onEdit: (data: TransactionRow) => void;
+  onEdit: (data: CashFlowTransactionRow) => void;
   onDelete: (id: string, isSale: boolean) => void;
   onViewSaleInfo: (id: string) => void;
-}): ColumnDef<TransactionRow>[] => [
+}): ColumnDef<CashFlowTransactionRow>[] => [
   {
     id: 'select',
     size: 10,
