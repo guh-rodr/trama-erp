@@ -1,12 +1,12 @@
+import { Card } from '@/components/Card';
+import { ErrorNotification } from '@/components/ErrorNotification';
+import { LoadingNotification } from '@/components/LoadingNotification';
+import { useSaleItems } from '@/features/sales/hooks/useSaleItems';
+import type { SaleRow } from '@/features/sales/types/sale.types';
+import { formatToReal } from '@/functions/currency';
+import { COLORS } from '@/utils/colors';
 import { CaretRightIcon, TShirtIcon } from '@phosphor-icons/react';
 import { useState } from 'react';
-import { Card } from '../../../components/Card';
-import { ErrorNotification } from '../../../components/ErrorNotification';
-import { LoadingNotification } from '../../../components/LoadingNotification';
-import { formatToReal } from '../../../functions/currency';
-import { useSaleItems } from '../../../hooks/useSales';
-import { SaleRow } from '../../../types/sale';
-import { COLORS } from '../../../utils/colors';
 
 interface Props {
   id: SaleRow['id'];

@@ -1,16 +1,16 @@
+import { Autocomplete } from '@/components/Autocomplete/Autocomplete';
+import { Input } from '@/components/Input';
+import { Label } from '@/components/Label';
+import { PaymentEntryContainer } from '@/features/sales/components/SaleForm/PaymentEntryContainer';
+import { PaymentsImmediateTable } from '@/features/sales/components/SaleForm/PaymentsImmediateTable';
+import { PaymentsInstallmentsTable } from '@/features/sales/components/SaleForm/PaymentsInstallmentsTable';
+import type { SaleForm } from '@/features/sales/types/sale.types';
+import { calcSaleSummary } from '@/functions/calcSaleSummary';
+import { convertToCents, convertToDecimal, formatToReal } from '@/functions/currency';
 import { PlusIcon } from '@phosphor-icons/react';
 import { addMonths } from 'date-fns';
-import { FocusEvent, useMemo } from 'react';
+import { useMemo, type FocusEvent } from 'react';
 import { Controller, useFieldArray, useFormContext, useWatch } from 'react-hook-form';
-import { Autocomplete } from '../../../../components/Autocomplete/Autocomplete';
-import { Input } from '../../../../components/Input';
-import { Label } from '../../../../components/Label';
-import { calcSaleSummary } from '../../../../functions/calcSaleSummary';
-import { convertToCents, convertToDecimal, formatToReal } from '../../../../functions/currency';
-import { SaleForm } from '../../../../types/sale';
-import { PaymentEntryContainer } from './PaymentEntryContainer';
-import { PaymentsImmediateTable } from './PaymentsImmediateTable';
-import { PaymentsInstallmentsTable } from './PaymentsInstallmentsTable';
 
 export function SalePaymentTab() {
   const { control, setValue } = useFormContext<SaleForm>();

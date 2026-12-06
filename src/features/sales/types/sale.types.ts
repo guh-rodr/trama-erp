@@ -1,4 +1,4 @@
-import { ContactRow } from './contact';
+import type { ContactRow } from '@/features/contacts/types/contact.types';
 
 export type SaleStatus = 'PAID' | 'PARTIAL' | 'PENDING';
 
@@ -71,4 +71,9 @@ export interface SaleResponse {
   pageCount: number;
   rowCount: number;
   rows: SaleRow[];
+}
+
+export interface SaleInstallmentForm {
+  value: number;
+  paidAt: string;
 }

@@ -1,16 +1,16 @@
+import { Autocomplete } from '@/components/Autocomplete/Autocomplete';
+import { Input } from '@/components/Input';
+import { Label } from '@/components/Label';
+import { useDialog } from '@/contexts/dialog/dialog-context';
 import { ContactFormModal } from '@/features/contacts/components/ContactFormModal';
 import type { ContactRow } from '@/features/contacts/types/contact.types';
-import type { SaleForm } from '@/types/sale';
+import { SaleItemsTable } from '@/features/sales/components/SaleForm/SaleItemsTable';
+import type { SaleForm } from '@/features/sales/types/sale.types';
+import { useCustomersOptions } from '@/hooks/useCustomers';
+import { getTodayDate } from '@/lib/date';
 import { PlusIcon, UserIcon } from '@phosphor-icons/react';
 import { useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
-import { Autocomplete } from '../../../../components/Autocomplete/Autocomplete';
-import { Input } from '../../../../components/Input';
-import { Label } from '../../../../components/Label';
-import { useDialog } from '../../../../contexts/dialog/dialog-context';
-import { useCustomersOptions } from '../../../../hooks/useCustomers';
-import { getTodayDate } from '../../../../lib/date';
-import { SaleItemsTable } from './SaleItemsTable';
 
 interface Props {
   defaultCustomer?: Pick<ContactRow, 'id' | 'name'>;

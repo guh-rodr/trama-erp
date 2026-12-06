@@ -1,10 +1,10 @@
+import { Autocomplete } from '@/components/Autocomplete/Autocomplete';
+import { CurrencyInput } from '@/components/CurrencyInput';
+import { Label } from '@/components/Label';
+import { ToggleSwitch } from '@/components/ToggleSwitch';
+import type { SaleForm } from '@/features/sales/types/sale.types';
 import { useState } from 'react';
-import { Control, Controller } from 'react-hook-form';
-import { Autocomplete } from '../../../../components/Autocomplete/Autocomplete';
-import { CurrencyInput } from '../../../../components/CurrencyInput';
-import { Label } from '../../../../components/Label';
-import { ToggleSwitch } from '../../../../components/ToggleSwitch';
-import { SaleForm } from '../../../../types/sale';
+import { Controller, type Control } from 'react-hook-form';
 
 interface Props {
   control: Control<SaleForm>;

@@ -1,5 +1,6 @@
 import { CategoriesPage } from '@/pages/CategoriesPage';
 import { ContactsPage } from '@/pages/ContactsPage';
+import { SalesPage } from '@/pages/SalesPage';
 import { keepPreviousData, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
@@ -13,7 +14,6 @@ import { CashflowPage } from './pages/cashflow/Page';
 import { HomePage } from './pages/home/Page';
 import { ProductsPage } from './pages/ProductsPage';
 import { ReceivablesPage } from './pages/receivables/Page';
-import { SalesPage } from './pages/sales/Page';
 import { StatsPage } from './pages/stats/Page';
 import { StockMovementsPage } from './pages/stock-movements/Page';
 

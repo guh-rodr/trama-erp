@@ -1,7 +1,7 @@
+import { SaleInfoItems } from '@/features/sales/components/SaleInfoItems';
+import { SaleInfoOverview } from '@/features/sales/components/SaleInfoOverview';
+import type { SaleRow } from '@/features/sales/types/sale.types';
 import { useState } from 'react';
-import { SaleRow } from '../../../types/sale';
-import { SaleInfoItems } from './SaleInfoItems';
-import { SaleInfoOverview } from './SaleInfoOverview';
 
 interface Props {
   id: SaleRow['id'];

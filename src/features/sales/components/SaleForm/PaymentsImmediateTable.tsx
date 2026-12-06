@@ -1,9 +1,9 @@
+import { Autocomplete } from '@/components/Autocomplete/Autocomplete';
+import { CurrencyInput } from '@/components/CurrencyInput';
+import type { SaleForm } from '@/features/sales/types/sale.types';
+import { convertToDecimal } from '@/functions/currency';
 import { TrashIcon } from '@phosphor-icons/react';
-import { Controller, UseFieldArrayRemove, useFormContext } from 'react-hook-form';
-import { Autocomplete } from '../../../../components/Autocomplete/Autocomplete';
-import { CurrencyInput } from '../../../../components/CurrencyInput';
-import { convertToDecimal } from '../../../../functions/currency';
-import { SaleForm } from '../../../../types/sale';
+import { Controller, useFormContext, type UseFieldArrayRemove } from 'react-hook-form';
 
 interface Props {
   payments: SaleForm['payments'];

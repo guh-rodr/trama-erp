@@ -1,12 +1,12 @@
+import { ErrorNotification } from '@/components/ErrorNotification';
+import { LoadingNotification } from '@/components/LoadingNotification';
+import { SaleStatusBadge } from '@/features/sales/components/SaleStatusBadge';
+import { useSaleOverview } from '@/features/sales/hooks/useSaleOverview';
+import type { SaleRow } from '@/features/sales/types/sale.types';
+import { formatToReal } from '@/functions/currency';
+import { formatDate } from '@/functions/formatDate';
 import { ArrowSquareOutIcon } from '@phosphor-icons/react';
 import { Link } from 'react-router';
-import { ErrorNotification } from '../../../components/ErrorNotification';
-import { LoadingNotification } from '../../../components/LoadingNotification';
-import { formatToReal } from '../../../functions/currency';
-import { formatDate } from '../../../functions/formatDate';
-import { useSaleOverview } from '../../../hooks/useSales';
-import { SaleRow } from '../../../types/sale';
-import { SaleStatusBadge } from './SaleStatusBadge';
 
 interface Props {
   id: SaleRow['id'];

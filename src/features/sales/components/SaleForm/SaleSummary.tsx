@@ -1,7 +1,7 @@
+import type { SaleForm } from '@/features/sales/types/sale.types';
+import { calcSaleSummary } from '@/functions/calcSaleSummary';
+import { formatToReal } from '@/functions/currency';
 import { useFormContext, useWatch } from 'react-hook-form';
-import { calcSaleSummary } from '../../../../functions/calcSaleSummary';
-import { formatToReal } from '../../../../functions/currency';
-import { SaleForm } from '../../../../types/sale';
 
 export function SaleSummary() {
   const { control } = useFormContext<SaleForm>();

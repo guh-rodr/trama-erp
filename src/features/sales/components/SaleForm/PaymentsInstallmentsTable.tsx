@@ -1,8 +1,8 @@
+import { CurrencyInput } from '@/components/CurrencyInput';
+import { Input } from '@/components/Input';
+import { PaymentEntryContainer } from '@/features/sales/components/SaleForm/PaymentEntryContainer';
+import type { SaleForm } from '@/features/sales/types/sale.types';
 import { Controller, useFormContext, useWatch } from 'react-hook-form';
-import { CurrencyInput } from '../../../../components/CurrencyInput';
-import { Input } from '../../../../components/Input';
-import { SaleForm } from '../../../../types/sale';
-import { PaymentEntryContainer } from './PaymentEntryContainer';
 
 interface Props {
   reorderReceveibles?: (installmentCount: number, entry?: number) => void;
@@ -14,7 +14,6 @@ export function PaymentsInstallmentsTable({ reorderReceveibles }: Props) {
 
   const onDisableEntry = () => {
     control.unregister('entry');
-    // reorderReceveibles?.(receivables.length, 0);
     reorderReceveibles?.(receivables.length);
   };
 

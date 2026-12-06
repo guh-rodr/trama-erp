@@ -1,7 +1,7 @@
+import { SaleItemRow } from '@/features/sales/components/SaleForm/SaleItemRow';
+import type { SaleForm } from '@/features/sales/types/sale.types';
 import { PlusIcon } from '@phosphor-icons/react';
 import { useFieldArray, useFormContext } from 'react-hook-form';
-import { SaleForm } from '../../../../types/sale';
-import { SaleItemRow } from './SaleItemRow';
 
 export function SaleItemsTable() {
   const { control } = useFormContext<SaleForm>();

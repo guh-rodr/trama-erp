@@ -1,16 +1,16 @@
+import { Button } from '@/components/Button';
+import { useDialog } from '@/contexts/dialog/dialog-context';
+import type { ContactRow } from '@/features/contacts/types/contact.types';
+import { SaleFormOverviewTab } from '@/features/sales/components/SaleForm/SaleFormOverviewTab';
+import { SalePaymentTab } from '@/features/sales/components/SaleForm/SalePaymentTab';
+import { SaleSummary } from '@/features/sales/components/SaleForm/SaleSummary';
+import { useCreateSale } from '@/features/sales/hooks/useCreateSale';
+import type { SaleForm } from '@/features/sales/types/sale.types';
+import { calcSaleSummary } from '@/functions/calcSaleSummary';
+import { getTodayDate } from '@/lib/date';
 import { useCallback, useState } from 'react';
 import { FormProvider, useForm, type SubmitHandler } from 'react-hook-form';
 import toast from 'react-hot-toast';
-import { Button } from '../../../../components/Button';
-import { useDialog } from '../../../../contexts/dialog/dialog-context';
-import { calcSaleSummary } from '../../../../functions/calcSaleSummary';
-import { useCreateSale } from '../../../../hooks/useSales';
-import { getTodayDate } from '../../../../lib/date';
-import { ContactRow } from '../../../../types/contact';
-import { SaleForm } from '../../../../types/sale';
-import { SaleFormOverviewTab } from './SaleFormOverviewTab';
-import { SalePaymentTab } from './SalePaymentTab';
-import { SaleSummary } from './SaleSummary';
 
 interface Props {
   defaultCustomer?: Pick<ContactRow, 'id' | 'name'>;

@@ -1,11 +1,11 @@
+import { Checkbox } from '@/components/Checkbox';
+import type { ContactRow } from '@/features/contacts/types/contact.types';
+import { SaleStatusBadge } from '@/features/sales/components/SaleStatusBadge';
+import type { SaleRow, SaleStatus } from '@/features/sales/types/sale.types';
+import { formatToReal } from '@/functions/currency';
+import { formatDate } from '@/functions/formatDate';
 import { InfoIcon, TrashSimpleIcon } from '@phosphor-icons/react';
-import { ColumnDef } from '@tanstack/react-table';
-import { Checkbox } from '../../../components/Checkbox';
-import { formatToReal } from '../../../functions/currency';
-import { formatDate } from '../../../functions/formatDate';
-import { ContactRow } from '../../../types/contact';
-import { SaleRow, SaleStatus } from '../../../types/sale';
-import { SaleStatusBadge } from './SaleStatusBadge';
+import type { ColumnDef } from '@tanstack/react-table';
 
 export const getSalesColumns = (actions: {
   onViewInfo: (id: SaleRow['id']) => void;

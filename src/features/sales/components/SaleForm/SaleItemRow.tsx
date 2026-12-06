@@ -1,14 +1,14 @@
+import { Autocomplete } from '@/components/Autocomplete/Autocomplete';
+import { CurrencyInput } from '@/components/CurrencyInput';
 import { useProductsSearch } from '@/features/products/hooks/useProductsSearch';
 import { useProductVariants } from '@/features/products/hooks/useProductVariants';
 import type { ProductVariant } from '@/features/products/types/product.types';
-import type { SaleForm } from '@/types/sale';
+import type { SaleForm } from '@/features/sales/types/sale.types';
+import { convertToDecimal } from '@/functions/currency';
+import { COLORS } from '@/utils/colors';
 import { TrashIcon } from '@phosphor-icons/react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Controller, useFormContext, useWatch, type UseFieldArrayRemove } from 'react-hook-form';
-import { Autocomplete } from '../../../../components/Autocomplete/Autocomplete';
-import { CurrencyInput } from '../../../../components/CurrencyInput';
-import { convertToDecimal } from '../../../../functions/currency';
-import { COLORS } from '../../../../utils/colors';
 
 interface Props {
   index: number;

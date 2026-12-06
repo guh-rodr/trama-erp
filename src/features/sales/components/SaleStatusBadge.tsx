@@ -1,4 +1,4 @@
-import { SaleStatus } from '../../../types/sale';
+import type { SaleStatus } from '@/features/sales/types/sale.types';
 
 interface Style {
   label: string;

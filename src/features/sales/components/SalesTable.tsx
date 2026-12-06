@@ -1,12 +1,12 @@
-import { RowSelectionState } from '@tanstack/react-table';
-import { Dispatch, SetStateAction, useMemo } from 'react';
-import { TableBody } from '../../../components/Table/TableBody';
-import { TableFooter } from '../../../components/Table/TableFooter';
-import { TableHeader } from '../../../components/Table/TableHeader';
-import { TableRowsSkeleton } from '../../../components/TableRowsSkeleton';
-import { useTableHelper } from '../../../hooks/useTableHelper';
-import { SaleResponse } from '../../../types/sale';
-import { getSalesColumns } from './SalesColumns';
+import { TableBody } from '@/components/Table/TableBody';
+import { TableFooter } from '@/components/Table/TableFooter';
+import { TableHeader } from '@/components/Table/TableHeader';
+import { TableRowsSkeleton } from '@/components/TableRowsSkeleton';
+import { getSalesColumns } from '@/features/sales/components/SalesColumns';
+import type { SaleResponse } from '@/features/sales/types/sale.types';
+import { useTableHelper } from '@/hooks/useTableHelper';
+import type { RowSelectionState } from '@tanstack/react-table';
+import { useMemo, type Dispatch, type SetStateAction } from 'react';
 
 type RowActions = Parameters<typeof getSalesColumns>[0];
 
