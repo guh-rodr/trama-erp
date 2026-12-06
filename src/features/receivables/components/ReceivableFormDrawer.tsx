@@ -1,18 +1,19 @@
+import { Autocomplete } from '@/components/Autocomplete/Autocomplete';
+import { Button } from '@/components/Button';
+import { CurrencyInput } from '@/components/CurrencyInput';
+import { Input } from '@/components/Input';
+import { Label } from '@/components/Label';
+import { Textarea } from '@/components/Textarea';
+import { useDialog } from '@/contexts/dialog/dialog-context';
+import { useCreateReceivable } from '@/features/receivables/hooks/useCreateReceivable';
+import { useUpdateReceivable } from '@/features/receivables/hooks/useUpdateReceivable';
+import type { ReceivableForm } from '@/features/receivables/types/receivable.types';
+import { convertToDecimal } from '@/functions/currency';
+import { useCustomersOptions } from '@/hooks/useCustomers';
+import { getTodayDate } from '@/lib/date';
 import { UserIcon } from '@phosphor-icons/react';
 import { useState } from 'react';
-import { Controller, SubmitHandler, useForm } from 'react-hook-form';
-import { Autocomplete } from '../../../components/Autocomplete/Autocomplete';
-import { Button } from '../../../components/Button';
-import { CurrencyInput } from '../../../components/CurrencyInput';
-import { Input } from '../../../components/Input';
-import { Label } from '../../../components/Label';
-import { Textarea } from '../../../components/Textarea';
-import { useDialog } from '../../../contexts/dialog/dialog-context';
-import { convertToDecimal } from '../../../functions/currency';
-import { useCustomersOptions } from '../../../hooks/useCustomers';
-import { useCreateReceivable, useUpdateReceivable } from '../../../hooks/useReceivables';
-import { getTodayDate } from '../../../lib/date';
-import { ReceivableForm } from '../../../types/receivables';
+import { Controller, useForm, type SubmitHandler } from 'react-hook-form';
 
 const currentDate = getTodayDate();
 

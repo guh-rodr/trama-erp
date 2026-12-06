@@ -1,6 +1,6 @@
-import { Control, useWatch } from 'react-hook-form';
-import { convertToCents, formatToReal } from '../../../functions/currency';
-import { AccountPaymentForm } from '../../../types/receivables';
+import type { AccountPaymentForm } from '@/features/receivables/types/receivable.types';
+import { convertToCents, formatToReal } from '@/functions/currency';
+import { useWatch, type Control } from 'react-hook-form';
 
 interface Props {
   total: number;

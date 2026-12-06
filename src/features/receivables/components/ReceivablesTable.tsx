@@ -1,8 +1,8 @@
-import { RowSelectionState } from '@tanstack/react-table';
-import { Dispatch, SetStateAction, useMemo } from 'react';
-import { DataTable } from '../../../components/DataTable';
-import { ReceivableResponse } from '../../../types/receivables';
-import { getReceivablesColumns } from './ReceivablesColumns';
+import { DataTable } from '@/components/DataTable';
+import { getReceivablesColumns } from '@/features/receivables/components/ReceivablesColumns';
+import type { ReceivableResponse } from '@/features/receivables/types/receivable.types';
+import type { RowSelectionState } from '@tanstack/react-table';
+import { useMemo, type Dispatch, type SetStateAction } from 'react';
 
 type RowActions = Parameters<typeof getReceivablesColumns>[0];
 
@@ -15,7 +15,7 @@ interface Props extends RowActions {
   onSelectionChange: Dispatch<SetStateAction<RowSelectionState>>;
 }
 
-export function StockMovementsTable({
+export function ReceivablesTable({
   data,
   isFetching,
   isError,

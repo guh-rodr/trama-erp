@@ -1,27 +1,25 @@
+import { Button } from '@/components/Button';
+import { ConfirmationModal } from '@/components/ConfirmationModal';
+import { DashboardLayout } from '@/components/DashboardLayout';
+import { Filter } from '@/components/Filter/Filter';
+import { PageActions } from '@/components/PageActions/PageActions';
+import { SearchBar } from '@/components/SearchBar';
+import { useDialog } from '@/contexts/dialog/dialog-context';
+import { ReceivableFormDrawer } from '@/features/receivables/components/ReceivableFormDrawer';
+import { ReceivablePaymentFormModal } from '@/features/receivables/components/ReceivablePaymentFormModal';
+import { ReceivableReverseModal } from '@/features/receivables/components/ReceivableReverseModal';
+import { ReceivablesTable } from '@/features/receivables/components/ReceivablesTable';
+import { useCancelReceivable } from '@/features/receivables/hooks/useCancelReceivable';
+import { useDeleteReceivable } from '@/features/receivables/hooks/useDeleteReceivable';
+import { useReceivables } from '@/features/receivables/hooks/useReceivables';
+import { useUncancelReceivable } from '@/features/receivables/hooks/useUncancelReceivable';
+import type { ReceivableForm } from '@/features/receivables/types/receivable.types';
+import { useFilter } from '@/hooks/useFilter';
+import { usePageTitle } from '@/hooks/usePageTitle';
+import { useRowSelection } from '@/hooks/useRowSelection';
+import type { FilterFieldProps, FilterForm } from '@/types/filters';
 import { PlusIcon } from '@phosphor-icons/react';
 import { useMemo } from 'react';
-import { Button } from '../../components/Button';
-import { ConfirmationModal } from '../../components/ConfirmationModal';
-import { DashboardLayout } from '../../components/DashboardLayout';
-import { Filter } from '../../components/Filter/Filter';
-import { PageActions } from '../../components/PageActions/PageActions';
-import { SearchBar } from '../../components/SearchBar';
-import { useDialog } from '../../contexts/dialog/dialog-context';
-import { FilterForm, useFilter } from '../../hooks/useFilter';
-import { usePageTitle } from '../../hooks/usePageTitle';
-import {
-  useCancelReceivable,
-  useDeleteReceivable,
-  useReceivables,
-  useUncancelReceivable,
-} from '../../hooks/useReceivables';
-import { useRowSelection } from '../../hooks/useRowSelection';
-import { FilterFieldProps } from '../../types/filters';
-import { ReceivableForm } from '../../types/receivables';
-import { ReceivableFormDrawer } from './components/ReceivableFormDrawer';
-import { ReceivablePaymentFormModal } from './components/ReceivablePaymentFormModal';
-import { ReceivableReverseModal } from './components/ReceivableReverseModal';
-import { StockMovementsTable } from './components/ReceivablesTable';
 
 const filterFields: FilterFieldProps[] = [
   {
@@ -222,7 +220,7 @@ export function ReceivablesPage() {
         </PageActions.Section>
       </PageActions>
 
-      <StockMovementsTable
+      <ReceivablesTable
         data={receivables}
         isError={isError}
         isFetching={isFetching}

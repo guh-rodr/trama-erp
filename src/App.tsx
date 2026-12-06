@@ -13,7 +13,7 @@ import { RegisterPage } from './pages/auth/RegisterPage';
 import { CashflowPage } from './pages/cashflow/Page';
 import { HomePage } from './pages/home/Page';
 import { ProductsPage } from './pages/ProductsPage';
-import { ReceivablesPage } from './pages/receivables/Page';
+import { ReceivablesPage } from './pages/ReceivablesPage';
 import { StatsPage } from './pages/stats/Page';
 import { StockMovementsPage } from './pages/stock-movements/Page';
 

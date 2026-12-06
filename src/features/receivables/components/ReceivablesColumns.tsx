@@ -1,3 +1,8 @@
+import { Badge } from '@/components/Badge';
+import { Checkbox } from '@/components/Checkbox';
+import type { ReceivableForm, ReceivableRow } from '@/features/receivables/types/receivable.types';
+import { formatToReal } from '@/functions/currency';
+import { formatDate } from '@/functions/formatDate';
 import {
   ArrowUUpLeftIcon,
   ChecksIcon,
@@ -6,13 +11,8 @@ import {
   ProhibitIcon,
   TrashSimpleIcon,
 } from '@phosphor-icons/react';
-import { ColumnDef } from '@tanstack/react-table';
-import { ComponentProps } from 'react';
-import { Badge } from '../../../components/Badge';
-import { Checkbox } from '../../../components/Checkbox';
-import { formatToReal } from '../../../functions/currency';
-import { formatDate } from '../../../functions/formatDate';
-import { ReceivableForm, ReceivableRow } from '../../../types/receivables';
+import type { ColumnDef } from '@tanstack/react-table';
+import type { ComponentProps } from 'react';
 
 const statusMap = {
   PENDING: { label: 'Pendente', badgeColor: 'default' },

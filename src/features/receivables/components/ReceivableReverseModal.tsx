@@ -1,6 +1,7 @@
-import { useDialog } from '../../../contexts/dialog/dialog-context';
-import { useReceivablePayments, useReceivableReverse } from '../../../hooks/useReceivables';
-import { PaymentReversalForm } from './PaymentReversalForm';
+import { useDialog } from '@/contexts/dialog/dialog-context';
+import { PaymentReversalForm } from '@/features/receivables/components/PaymentReversalForm';
+import { useReceivablePayments } from '@/features/receivables/hooks/useReceivablePayments';
+import { useReceivableReverse } from '@/features/receivables/hooks/useReverseReceivable';
 
 interface Props {
   receivableId: string;

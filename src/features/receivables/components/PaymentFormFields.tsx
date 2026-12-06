@@ -1,9 +1,9 @@
-import { Control, Controller } from 'react-hook-form';
-import { Autocomplete } from '../../../components/Autocomplete/Autocomplete';
-import { CurrencyInput } from '../../../components/CurrencyInput';
-import { Label } from '../../../components/Label';
-import { convertToCents } from '../../../functions/currency';
-import { AccountPaymentForm } from '../../../types/receivables';
+import { Autocomplete } from '@/components/Autocomplete/Autocomplete';
+import { CurrencyInput } from '@/components/CurrencyInput';
+import { Label } from '@/components/Label';
+import type { AccountPaymentForm } from '@/features/receivables/types/receivable.types';
+import { convertToCents } from '@/functions/currency';
+import { Controller, type Control } from 'react-hook-form';
 
 interface Props {
   control: Control<AccountPaymentForm>;

@@ -1,12 +1,12 @@
-import { SubmitHandler, useForm, useWatch } from 'react-hook-form';
+import { Button } from '@/components/Button';
+import { useDialog } from '@/contexts/dialog/dialog-context';
+import { BalanceNotification } from '@/features/receivables/components/BalanceNotification';
+import { PaymentFormFields } from '@/features/receivables/components/PaymentFormFields';
+import { useCreateReceivablesPayments } from '@/features/receivables/hooks/useCreateReceivablePayments';
+import type { AccountPaymentForm } from '@/features/receivables/types/receivable.types';
+import { convertToCents } from '@/functions/currency';
+import { useForm, useWatch, type SubmitHandler } from 'react-hook-form';
 import toast from 'react-hot-toast';
-import { Button } from '../../../components/Button';
-import { useDialog } from '../../../contexts/dialog/dialog-context';
-import { convertToCents } from '../../../functions/currency';
-import { useCreateReceivablesPayments } from '../../../hooks/useReceivables';
-import { AccountPaymentForm } from '../../../types/receivables';
-import { BalanceNotification } from './BalanceNotification';
-import { PaymentFormFields } from './PaymentFormFields';
 
 interface Props {
   customerId: string;

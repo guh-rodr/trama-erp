@@ -1,16 +1,16 @@
+import { Autocomplete } from '@/components/Autocomplete/Autocomplete';
+import { Button } from '@/components/Button';
+import { Checkbox } from '@/components/Checkbox';
+import { Input } from '@/components/Input';
+import { Label } from '@/components/Label';
+import { LoadingNotification } from '@/components/LoadingNotification';
+import { useDialog } from '@/contexts/dialog/dialog-context';
+import type { ReceivablePayment, ReceivableReverseForm } from '@/features/receivables/types/receivable.types';
+import { formatToReal } from '@/functions/currency';
+import { getTodayDate } from '@/lib/date';
 import { format } from 'date-fns';
 import { useMemo } from 'react';
 import { Controller, useForm, useWatch } from 'react-hook-form';
-import { Autocomplete } from '../../../components/Autocomplete/Autocomplete';
-import { Button } from '../../../components/Button';
-import { Checkbox } from '../../../components/Checkbox';
-import { Input } from '../../../components/Input';
-import { Label } from '../../../components/Label';
-import { LoadingNotification } from '../../../components/LoadingNotification';
-import { useDialog } from '../../../contexts/dialog/dialog-context';
-import { formatToReal } from '../../../functions/currency';
-import { getTodayDate } from '../../../lib/date';
-import { ReceivablePayment, ReceivableReverseForm } from '../../../types/receivables';
 
 interface Props {
   isFetchingPayments: boolean;
