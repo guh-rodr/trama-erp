@@ -1,12 +1,12 @@
-import { ColumnDef } from '@tanstack/react-table';
-import { ComponentProps } from 'react';
-import { Badge } from '../../../components/Badge';
-import { Checkbox } from '../../../components/Checkbox';
-import { formatToReal } from '../../../functions/currency';
-import { formatDate } from '../../../functions/formatDate';
-import { ProductVariant } from '../../../types/product';
-import { StockMovementRow } from '../../../types/stock-movement';
-import { COLORS } from '../../../utils/colors';
+import { Badge } from '@/components/Badge';
+import { Checkbox } from '@/components/Checkbox';
+import type { ProductVariant } from '@/features/products/types/product.types';
+import type { StockMovementRow } from '@/features/stock-movements/types/stock-movement.types';
+import { formatToReal } from '@/functions/currency';
+import { formatDate } from '@/functions/formatDate';
+import { COLORS } from '@/utils/colors';
+import type { ColumnDef } from '@tanstack/react-table';
+import type { ComponentProps } from 'react';
 
 const typeMap = {
   ENTRY: { label: 'Entrada', badgeColor: 'success', symbol: '+', textColor: 'text-emerald-500' },

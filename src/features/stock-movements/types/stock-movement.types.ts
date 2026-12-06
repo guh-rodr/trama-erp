@@ -1,9 +1,9 @@
-import { ProductItem, ProductVariant } from './product';
+import type { ProductItem, ProductVariant } from '@/features/products/types/product.types';
 
 type StockMovementType = 'ENTRY' | 'EXIT';
 type StockMovementOrigin = 'MANUAL' | 'SALE' | 'PURCHASE';
 
-export interface StockMovementValues {
+export interface StockMovementForm {
   variantId: string;
   type: StockMovementType;
   quantity: number;

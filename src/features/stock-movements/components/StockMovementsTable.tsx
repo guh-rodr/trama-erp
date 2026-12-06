@@ -1,8 +1,8 @@
-import { RowSelectionState } from '@tanstack/react-table';
-import { Dispatch, SetStateAction, useMemo } from 'react';
-import { DataTable } from '../../../components/DataTable';
-import { StockMovementResponse } from '../../../types/stock-movement';
-import { getStockMovementsColumns } from './StockMovementsColumns';
+import { DataTable } from '@/components/DataTable';
+import { getStockMovementsColumns } from '@/features/stock-movements/components/StockMovementsColumns';
+import type { StockMovementResponse } from '@/features/stock-movements/types/stock-movement.types';
+import type { RowSelectionState } from '@tanstack/react-table';
+import { useMemo, type Dispatch, type SetStateAction } from 'react';
 
 interface Props {
   data?: StockMovementResponse;

@@ -1,16 +1,16 @@
+import { DashboardLayout } from '@/components/DashboardLayout';
+import { Filter } from '@/components/Filter/Filter';
+import { PageActions } from '@/components/PageActions/PageActions';
+import { SearchBar } from '@/components/SearchBar';
 import { useCategoriesSearch } from '@/features/categories/hooks/useCategoriesSearch';
+import { StockMovementsTable } from '@/features/stock-movements/components/StockMovementsTable';
+import { useStockMovements } from '@/features/stock-movements/hooks/useStockMovements';
+import { useFilter } from '@/hooks/useFilter';
+import { usePageTitle } from '@/hooks/usePageTitle';
+import { useRowSelection } from '@/hooks/useRowSelection';
+import type { FilterFieldProps, FilterForm } from '@/types/filters';
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router';
-import { DashboardLayout } from '../../components/DashboardLayout';
-import { Filter } from '../../components/Filter/Filter';
-import { PageActions } from '../../components/PageActions/PageActions';
-import { SearchBar } from '../../components/SearchBar';
-import { useFilter } from '../../hooks/useFilter';
-import { usePageTitle } from '../../hooks/usePageTitle';
-import { useRowSelection } from '../../hooks/useRowSelection';
-import { useStockMovements } from '../../hooks/useStockMovement';
-import { FilterFieldProps, FilterForm } from '../../types/filters';
-import { StockMovementsTable } from './components/StockMovementsTable';
 
 export function StockMovementsPage() {
   usePageTitle('Movimentações de Estoque');

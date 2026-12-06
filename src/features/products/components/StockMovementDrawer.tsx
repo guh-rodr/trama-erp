@@ -9,10 +9,10 @@ import { Textarea } from '@/components/Textarea';
 import { useDialog } from '@/contexts/dialog/dialog-context';
 import { useProductVariants } from '@/features/products/hooks/useProductVariants';
 import type { ProductVariant } from '@/features/products/types/product.types';
+import { useCreateStockMovement } from '@/features/stock-movements/hooks/useCreateStockMovement';
+import type { StockMovementForm } from '@/features/stock-movements/types/stock-movement.types';
 import { formatToReal } from '@/functions/currency';
-import { useCreateStockMovement } from '@/hooks/useStockMovement';
 import { getTodayDate } from '@/lib/date';
-import type { StockMovementValues } from '@/types/stock-movement';
 import { COLORS } from '@/utils/colors';
 import { CurrencyDollarIcon, PackageIcon, TShirtIcon, WarningIcon } from '@phosphor-icons/react';
 import { isAfter, parseISO } from 'date-fns';
@@ -65,14 +65,14 @@ function StockMovementForm({ productName, variants, currentStock }: InnerProps) 
 
   const { mutate: createStockMovement } = useCreateStockMovement();
 
-  const { control, register, handleSubmit, watch } = useForm<StockMovementValues>({
+  const { control, register, handleSubmit, watch } = useForm<StockMovementForm>({
     defaultValues: {
       variantId: isSimple ? variants?.[0]?.id : undefined,
       date: getTodayDate(),
     },
   });
 
-  const onSubmit: SubmitHandler<StockMovementValues> = (data) => {
+  const onSubmit: SubmitHandler<StockMovementForm> = (data) => {
     createStockMovement(data, {
       onSuccess: () => {
         closeDialog();

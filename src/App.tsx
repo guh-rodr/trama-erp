@@ -15,7 +15,7 @@ import { HomePage } from './pages/home/Page';
 import { ProductsPage } from './pages/ProductsPage';
 import { ReceivablesPage } from './pages/ReceivablesPage';
 import { StatsPage } from './pages/stats/Page';
-import { StockMovementsPage } from './pages/stock-movements/Page';
+import { StockMovementsPage } from './pages/StockMovements';
 
 const queryClient = new QueryClient({
   defaultOptions: {
