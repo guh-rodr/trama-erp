@@ -13,12 +13,13 @@ import { useState } from 'react';
 import { Controller, useFormContext } from 'react-hook-form';
 
 interface Props {
+  step: 'customer' | 'products';
   defaultCustomer?: Pick<ContactRow, 'id' | 'name'>;
 }
 
 const currentDate = getTodayDate();
 
-export function SaleFormOverviewTab({ defaultCustomer }: Props) {
+export function SaleFormOverviewTab({ step, defaultCustomer }: Props) {
   const [customer, setCustomer] = useState({ id: '', query: '' });
   const { control, setValue, register } = useFormContext<SaleForm>();
   const { openDialog } = useDialog();
@@ -52,49 +53,50 @@ export function SaleFormOverviewTab({ defaultCustomer }: Props) {
   };
 
   return (
-    <div className="space-y-4 overflow-y-auto h-full">
-      <div className="flex gap-3 *:flex-1">
-        <div>
-          <Label>Cliente</Label>
-          <Controller
-            name="customerId"
-            control={control}
-            render={({ field }) => (
-              <Autocomplete
-                placeholder="Cliente"
-                value={field.value}
-                status={status}
-                onOpen={enableFetch}
-                onChangeInput={handleChangeInput}
-                onChangeOption={field.onChange}
-                options={options}
-                renderOption={(option) => (
-                  <span>
-                    <UserIcon weight="bold" className="inline mr-2" />
-                    {option.label}
-                  </span>
-                )}
-              >
-                <Autocomplete.Action onClick={handleAddCustomer}>
-                  <PlusIcon weight="bold" />
-                  Novo cliente
-                </Autocomplete.Action>
-              </Autocomplete>
-            )}
-          />
+    <div className="h-full overflow-y-auto">
+      <section className={`space-y-4 ${step === 'customer' ? '' : 'hidden'}`} aria-label="Cliente e data">
+        <div className="flex gap-3 [&>div]:flex-1">
+          <div>
+            <Label>Cliente</Label>
+            <Controller
+              name="customerId"
+              control={control}
+              render={({ field }) => (
+                <Autocomplete
+                  placeholder="Cliente (opcional)"
+                  value={field.value}
+                  status={status}
+                  onOpen={enableFetch}
+                  onChangeInput={handleChangeInput}
+                  onChangeOption={field.onChange}
+                  options={options}
+                  renderOption={(option) => (
+                    <span>
+                      <UserIcon weight="bold" className="inline mr-2" />
+                      {option.label}
+                    </span>
+                  )}
+                >
+                  <Autocomplete.Action onClick={handleAddCustomer}>
+                    <PlusIcon weight="bold" />
+                    Novo cliente
+                  </Autocomplete.Action>
+                </Autocomplete>
+              )}
+            />
+          </div>
+
+          <div>
+            <Label>Data da venda</Label>
+            <Input type="date" defaultValue={currentDate} {...register('purchasedAt', { required: true })} />
+          </div>
         </div>
+      </section>
 
-        <div>
-          <Label>Data</Label>
-          <Input type="date" defaultValue={currentDate} {...register('purchasedAt', { required: true })} />
-        </div>
-      </div>
-
-      <div className="mt-2">
-        <Label>Itens</Label>
-
+      <section className={`${step === 'products' ? '' : 'hidden'}`} aria-label="Produtos">
+        <Label>Produtos da venda</Label>
         <SaleItemsTable />
-      </div>
+      </section>
     </div>
   );
 }
