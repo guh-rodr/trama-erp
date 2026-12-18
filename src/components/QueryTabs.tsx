@@ -17,11 +17,11 @@ export function QueryTabs({ prop, defaultValue, tabs }: Props) {
   const current = queryParams[prop] || defaultValue;
 
   const handleClick = (value: TabProps['value']) => {
-    setQueryParams({ [prop]: value });
+    setQueryParams({ ...queryParams, [prop]: value });
   };
 
   return (
-    <div className="flex items-center shadow-xs p-1 bg-white rounded-lg text-sm border border-neutral-200 text-neutral-500">
+    <div className="flex w-fit items-center shadow-xs p-1 bg-white rounded-lg text-sm border border-neutral-200 text-neutral-500">
       {tabs.map((tab) => (
         <button
           key={tab.value}
