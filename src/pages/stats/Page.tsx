@@ -5,7 +5,7 @@ import { usePageTitle } from '../../hooks/usePageTitle';
 import { useFetchStats } from '../../hooks/useStats';
 import { useStatsParams } from '../../hooks/useStatsParams';
 import { CardsStats } from './components/CardsStats';
-import { DatePickerRange } from './components/DatePickerRange';
+import { StatsDatePicker } from './components/StatsDatePicker';
 import { StatsSkeletonLoading } from './components/StatsSkeletonLoading';
 import { TopCategoriesChart } from './components/TopCategoriesChart';
 import { ValuesChart } from './components/ValuesChart';
@@ -22,7 +22,7 @@ export function StatsPage() {
   return (
     <DashboardLayout title="Estatísticas">
       <div className="flex gap-3">
-        <DatePickerRange />
+        <StatsDatePicker />
 
         <QueryTabs
           prop="method"
