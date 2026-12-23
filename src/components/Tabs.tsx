@@ -1,24 +1,42 @@
-export interface TabOption {
+export interface TabOption<T extends string | null> {
   label: string;
-  value: string | null;
+  value: T;
 }
 
-interface Props {
-  value: string | null;
-  onChange: (value: string | null) => void;
-  tabs: TabOption[];
+interface Props<T extends string | null> {
+  value: T;
+  onChange: (value: T) => void;
+  tabs: TabOption<T>[];
+  variant?: 'pill' | 'line';
 }
 
-export function Tabs({ value, onChange, tabs }: Props) {
+const styles = {
+  pill: {
+    list: 'w-fit p-1 bg-white rounded-lg border border-neutral-200 shadow-xs',
+    tab: 'rounded-lg p-1 border',
+    active: 'bg-emerald-300/10 text-emerald-700 border-emerald-100',
+    inactive: 'border-transparent hover:text-black',
+  },
+  line: {
+    list: 'gap-6 items-end my-auto border-b border-neutral-200',
+    tab: 'pb-2 border-b-3',
+    active: 'border-emerald-600 text-emerald-700',
+    inactive: 'border-transparent hover:text-black',
+  },
+};
+
+export function Tabs<T extends string | null>({ value, onChange, tabs, variant = 'pill' }: Props<T>) {
+  const s = styles[variant];
+
   return (
-    <div className="flex w-fit items-center shadow-xs p-1 bg-white rounded-lg text-sm border border-neutral-200 text-neutral-500">
+    <div className={`flex items-center text-sm text-neutral-500 ${s.list}`}>
       {tabs.map((tab) => (
         <button
           key={tab.value ?? ''}
           type="button"
           aria-pressed={tab.value === value}
           onClick={() => onChange(tab.value)}
-          className={`rounded-lg p-1 h-full ${tab.value === value ? 'bg-emerald-300/10 text-emerald-500 border-emerald-100' : 'hover:text-black border-transparent'} border transition-colors`}
+          className={`transition-colors ${s.tab} ${tab.value === value ? s.active : s.inactive}`}
         >
           {tab.label}
         </button>

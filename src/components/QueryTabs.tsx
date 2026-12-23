@@ -4,7 +4,7 @@ import { Tabs, type TabOption } from './Tabs';
 interface Props {
   prop: string;
   defaultValue: string;
-  tabs: TabOption[];
+  tabs: TabOption<string>[];
 }
 
 export function QueryTabs({ prop, defaultValue, tabs }: Props) {
