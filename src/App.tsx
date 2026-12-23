@@ -1,6 +1,9 @@
 import { CategoriesPage } from '@/pages/CategoriesPage';
 import { ContactsPage } from '@/pages/ContactsPage';
 import { SalesPage } from '@/pages/SalesPage';
+import { StatsCustomersTab } from '@/pages/stats/StatsCustomersTab';
+import { StatsOverviewTab } from '@/pages/stats/StatsOverviewTab';
+import { StatsProductsStockTab } from '@/pages/stats/StatsProductsStockTab';
 import { keepPreviousData, QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import axios from 'axios';
 import toast, { Toaster } from 'react-hot-toast';
@@ -107,7 +110,11 @@ function App() {
                     <StatsPage />
                   </ProtectedRoute>
                 }
-              />
+              >
+                <Route index element={<StatsOverviewTab />} />
+                <Route path="products-stock" element={<StatsProductsStockTab />} />
+                <Route path="customers" element={<StatsCustomersTab />} />
+              </Route>
               <Route
                 path="/dashboard/cashflow"
                 element={
