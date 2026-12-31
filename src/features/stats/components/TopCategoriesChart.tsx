@@ -2,14 +2,14 @@ import { SmileySadIcon } from '@phosphor-icons/react';
 import { useMemo } from 'react';
 import { Pie, PieChart } from 'recharts';
 import {
-  ChartConfig,
   ChartContainer,
   ChartLegend,
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
-} from '../../../components/Chart';
-import { StatsResponse } from '../../../types/stats';
+} from '@/components/Chart';
+import type { ChartConfig } from '@/components/Chart';
+import type { StatsResponse } from '@/features/stats/types/stats.types';
 
 const COLORS = ['#4A90E2', '#7BAAF7', '#B8D4F5', 'blue', 'turquoise'];
 

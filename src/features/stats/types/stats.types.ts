@@ -1,3 +1,10 @@
+export interface FetchStatsParams {
+  period: 'today' | 'week' | 'month' | 'year' | 'custom';
+  method: 'cash_basis' | 'accrual_basis';
+  startDate: string;
+  endDate: string;
+}
+
 interface CashBasisCards {
   receipt: number;
   inflow: number;

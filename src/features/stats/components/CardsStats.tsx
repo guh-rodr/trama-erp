@@ -2,10 +2,9 @@ import { ChartLineUpIcon, CurrencyDollarIcon, HandArrowDownIcon, StackIcon, Tick
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { useSearchParams } from 'react-router';
-import { formatToReal } from '../../../functions/currency';
-import { getTodayDate } from '../../../lib/date';
-import { FetchStatsParams } from '../../../services/stats';
-import { StatsResponse } from '../../../types/stats';
+import { formatToReal } from '@/functions/currency';
+import { getTodayDate } from '@/lib/date';
+import type { FetchStatsParams, StatsResponse } from '@/features/stats/types/stats.types';
 import { CardItem } from './CardItem';
 
 interface Props {

@@ -1,6 +1,6 @@
 import { DatePickerRange } from '@/components/DatePickerRange';
 import { useQueryParams } from '@/hooks/useQueryParams';
-import { useStatsParams } from '@/hooks/useStatsParams';
+import { useStatsParams } from '@/features/stats/hooks/useStatsParams';
 
 export function StatsDatePicker() {
   const { startDate, endDate } = useStatsParams();

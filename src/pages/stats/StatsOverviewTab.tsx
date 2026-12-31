@@ -1,16 +1,16 @@
 import { ErrorNotification } from '@/components/ErrorNotification';
 import { QueryTabs } from '@/components/QueryTabs';
-import { useFetchStats } from '@/hooks/useStats';
-import { useStatsParams } from '@/hooks/useStatsParams';
-import { CardsStats } from '@/pages/stats/components/CardsStats';
-import { StatsDatePicker } from '@/pages/stats/components/StatsDatePicker';
-import { StatsSkeletonLoading } from '@/pages/stats/components/StatsSkeletonLoading';
-import { TopCategoriesChart } from '@/pages/stats/components/TopCategoriesChart';
-import { ValuesChart } from '@/pages/stats/components/ValuesChart';
+import { useStats } from '@/features/stats/hooks/useStats';
+import { useStatsParams } from '@/features/stats/hooks/useStatsParams';
+import { CardsStats } from '@/features/stats/components/CardsStats';
+import { StatsDatePicker } from '@/features/stats/components/StatsDatePicker';
+import { StatsSkeletonLoading } from '@/features/stats/components/StatsSkeletonLoading';
+import { TopCategoriesChart } from '@/features/stats/components/TopCategoriesChart';
+import { ValuesChart } from '@/features/stats/components/ValuesChart';
 
 export function StatsOverviewTab() {
   const { method, ...params } = useStatsParams();
-  const { data, isLoading, isError } = useFetchStats({
+  const { data, isLoading, isError } = useStats({
     method,
     ...params,
   });

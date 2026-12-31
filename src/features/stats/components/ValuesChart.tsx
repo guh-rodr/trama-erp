@@ -1,10 +1,10 @@
 import { SmileySadIcon } from '@phosphor-icons/react';
 import { useMemo } from 'react';
 import { Bar, BarChart, CartesianGrid, XAxis } from 'recharts';
-import { ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from '../../../components/Chart';
-import { formatToReal } from '../../../functions/currency';
-import { FetchStatsParams } from '../../../services/stats';
-import { StatsResponse } from '../../../types/stats';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/Chart';
+import type { ChartConfig } from '@/components/Chart';
+import { formatToReal } from '@/functions/currency';
+import type { FetchStatsParams, StatsResponse } from '@/features/stats/types/stats.types';
 
 interface Props {
   method: FetchStatsParams['method'];

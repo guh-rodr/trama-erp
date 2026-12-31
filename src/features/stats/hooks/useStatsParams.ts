@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router';
-import { getTodayDate } from '../lib/date';
-import { FetchStatsParams } from '../services/stats';
+import type { FetchStatsParams } from '@/features/stats/types/stats.types';
+import { getTodayDate } from '@/lib/date';
 
 const VALID_PERIODS: FetchStatsParams['period'][] = ['today', 'week', 'month', 'year'];
 const VALID_METHODS: FetchStatsParams['method'][] = ['cash_basis', 'accrual_basis'];
